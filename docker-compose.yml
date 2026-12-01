@@ -34,7 +34,7 @@ x-agent-common: &agent-common
     - ./logs:/app/logs
   networks:
     - kourai
-  restart: unless-stopped
+  restart: "no"
   depends_on:
     jaeger:
       condition: service_started
@@ -68,7 +68,7 @@ services:
       - "127.0.0.1:4318:4318"
     networks:
       - kourai
-    restart: unless-stopped
+    restart: "no"
     deploy:
       resources:
         limits:
@@ -94,7 +94,7 @@ services:
       - "127.0.0.1:9090:9090"
     networks:
       - kourai
-    restart: unless-stopped
+    restart: "no"
     deploy:
       resources:
         limits:
@@ -128,7 +128,7 @@ services:
       DOZZLE_NO_ANALYTICS: "true"
     networks:
       - kourai
-    restart: unless-stopped
+    restart: "no"
     deploy:
       resources:
         limits:
@@ -160,7 +160,7 @@ services:
       - "127.0.0.1:5001:5001"
     networks:
       - kourai
-    restart: unless-stopped
+    restart: "no"
     deploy:
       resources:
         limits:
@@ -189,7 +189,7 @@ services:
       - "127.0.0.1:3001:3001"
     networks:
       - kourai
-    restart: unless-stopped
+    restart: "no"
     deploy:
       resources:
         limits:
@@ -687,7 +687,7 @@ services:
       - ~/.kourai_khryseai:${HOME:-/root}/.kourai_khryseai
     networks:
       - kourai
-    restart: unless-stopped
+    restart: "no"
     depends_on:
       hephaestus:
         condition: service_healthy
