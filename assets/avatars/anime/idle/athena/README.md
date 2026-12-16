@@ -5,7 +5,7 @@
 
 | Loop | Period | Breathing | Blink | Face SSIM vs portrait | Background motion | Seam vs mean step |
 |---|---|---|---|---|---|---|
-| Take 2, frames 11 to 86, lit in post | 3.17 s | 0.78% | one, about 0.29 s | 0.64 / 0.37 | 0.28 | 0.87 (WebM) |
+| Take 2, frames 11 to 86, lit in post | 3.17 s | 0.78% | one: shut 0.13 s, 0.29 s lid to lid | 0.64 / 0.37 | 0.28 | 0.87 (WebM) |
 
 Targets, as for Heph: loop 2.5 to 3.5 s, breathing near 1% of width, one blink of 100 to 400 ms, a still backdrop, and a wrap within 1.6 times a normal frame step.
 
@@ -15,9 +15,9 @@ Targets, as for Heph: loop 2.5 to 3.5 s, breathing near 1% of width, one blink o
 
 Her 11-02 bust (`../../../originals/athena-2026-11-02.jpg`) was a half-figure, smaller in its card than Heph, who stands to his knees at his anvil. The v2 portrait stands her the same way, at a drafting table, on one flat dark grey so the loop can be keyed. It took three Gemini images in one chat, with the 11-02 bust attached as Image 1 and Heph's portrait as Image 2.
 
-1. `portrait-prompt-v1.txt` (verbatim below) asked for her from the knees up, standing beside the table and leaning on it with one hand. Gemini drew her standing upright with the table at her side (`stills/athena-v2-take1.jpeg`, `-take2.jpeg`): she read smaller than Heph and the table took the left third.
+1. `portrait-prompt-v1.txt` (verbatim below) asked for her from the knees up, standing beside the table and leaning on it with one hand. Gemini drew her standing upright with the table at her side (`athena-v2-take1.jpeg` and `-take2.jpeg`, in the fleet briefing's `review/athena-idle-vids/stills/`): she read smaller than Heph and the table took the left third.
 2. Follow-up 1 (`portrait-followup-1.txt`) kept her identity, costume, owl, plans and backdrop and changed only the pose: she leans forward onto the table, near palm pressed on the scrolls, shoulders toward the viewer, chin lowered, looking up from under her brows, framed from circlet to knees as large as Heph, the whole table inside the square.
-3. Follow-up 2 (`portrait-followup-2.txt`) restated the whole brief as one "Create an image" request with that pose (both elbows nearly locked, one palm on a plan beside a bronze compass, the other hand lifted with the threads), the flat grey spelled out (no texture, gradient, vignette, glow or floor), and gold skin, halo and armour avoided. Its image is `athena-v2-take3.jpeg`, now `originals/athena.jpg`.
+3. Follow-up 2 (`portrait-followup-2.txt`) restated the whole brief as one "Create an image" request with that pose (both elbows nearly locked, one palm on a plan beside a bronze compass, the other hand lifted with the threads), the flat grey spelled out (no texture, gradient, vignette, glow or floor), and gold skin, halo and armour avoided. Its image (`athena-v2-take3.jpeg` in the fleet briefing) is now `originals/athena.jpg`.
 
 **Prompt v1, verbatim:**
 
@@ -50,7 +50,7 @@ Take 2's scorer also flags 1.71 s, 83 ms; the eye strip shows a slight squint th
 
 klepsydra's `scripts/idle/build.sh athena takes/vids-take2.mp4` builds it from `scripts/idle/athena/character.toml`. It cuts the 1080 square at x 420, scales it to 640, keeps frames 11 to 86 (76 frames, 3.17 s) and blends the last 6 toward frames 5 to 10, so the wrap is 1.00 times a normal step in the cut frames. It then keys the grey once for the whole loop and lights it in post with Heph's slate glow and cool rim, the way his take 1 was lit. The card copy is her whole figure, from the panels' left tip to the table's right end (Heph's 618 by 640 frame), the table's legs fading at the foot.
 
-`scores/delivered-loop-score.json` scores the shipped portrait copy (`athena-idle-full.webm`) against the v2 portrait lit the same way. Its wrap is 1.39 against a mean step of 1.59 (0.87 times). The H.264 copy for Safari wraps at 2.39 times, as Heph's does (2.56 times): the jump is coding noise at its keyframe, and no x264 setting tried (CRF 20, `-tune animation`, ipratio) brought it under 2.1.
+`scores/delivered-loop-score.json` scores the shipped portrait copy (`athena-idle-full.webm`) against the v2 portrait lit the same way. Its wrap is 0.87 times its mean step (1.39 against 1.59 on the decoded frames, as `cut.py` measures; the scorer's own wrap figure is 1.38). The H.264 copy for Safari wraps at 2.39 times, as Heph's does (2.56 times): the jump is coding noise at its keyframe, and no x264 setting tried (CRF 20, `-tune animation`, ipratio) brought it under 2.1.
 
 </details>
 
