@@ -15,9 +15,9 @@ Targets, as for Heph: loop 2.5 to 3.5 s, breathing near 1% of width, one blink o
 
 Her 11-02 bust (`../../../originals/athena-2026-11-02.jpg`) was a half-figure, smaller in its card than Heph, who stands to his knees at his anvil. The v2 portrait stands her the same way, at a drafting table, on one flat dark grey so the loop can be keyed. It took three Gemini images in one chat, with the 11-02 bust attached as Image 1 and Heph's portrait as Image 2.
 
-1. `portrait-prompt-v1.txt` (verbatim below) asked for her from the knees up, standing beside the table and leaning on it with one hand. Gemini drew her standing upright with the table at her side (`athena-v2-take1.jpeg` and `-take2.jpeg`, in the fleet briefing's `review/athena-idle-vids/stills/`): she read smaller than Heph and the table took the left third.
+1. `portrait-prompt-v1.txt` (verbatim below) asked for her from the knees up, standing beside the table and leaning on it with one hand. Gemini drew her standing upright with the table at her side (`athena-v2-take1.jpeg` and `-take2.jpeg`, not kept): she read smaller than Heph and the table took the left third.
 2. Follow-up 1 (`portrait-followup-1.txt`) kept her identity, costume, owl, plans and backdrop and changed only the pose: she leans forward onto the table, near palm pressed on the scrolls, shoulders toward the viewer, chin lowered, looking up from under her brows, framed from circlet to knees as large as Heph, the whole table inside the square.
-3. Follow-up 2 (`portrait-followup-2.txt`) restated the whole brief as one "Create an image" request with that pose (both elbows nearly locked, one palm on a plan beside a bronze compass, the other hand lifted with the threads), the flat grey spelled out (no texture, gradient, vignette, glow or floor), and gold skin, halo and armour avoided. Its image (`athena-v2-take3.jpeg` in the fleet briefing) is now `originals/athena.jpg`.
+3. Follow-up 2 (`portrait-followup-2.txt`) restated the whole brief as one "Create an image" request with that pose (both elbows nearly locked, one palm on a plan beside a bronze compass, the other hand lifted with the threads), the flat grey spelled out (no texture, gradient, vignette, glow or floor), and gold skin, halo and armour avoided. Its image (`athena-v2-take3.jpeg`) is now `originals/athena.jpg`.
 
 **Prompt v1, verbatim:**
 
@@ -62,6 +62,6 @@ Vids puts its sparkle at the bottom right (about x 1739, y 898 on 1920x1080), ou
 
 <details><summary>Files</summary>
 
-`takes/vids-take2.mp4` (the take the wall is built from), `stills/athena-vids-input-16x9.png` (the Vids input), `contacts/` (each take at 4 fps), `scores/` (each take, and the delivered loop), `tools/score_athena.py` (`uv run --with numpy --with pillow --with scipy`), the two Vids prompts and the three portrait prompts. The three v2 portrait images are in the fleet briefing's `review/athena-idle-vids/stills/`; the chosen one is `../../../originals/athena.jpg`.
+`takes/vids-take2.mp4` (the take the wall is built from), `stills/athena-vids-input-16x9.png` (the Vids input), `contacts/` (each take at 4 fps), `scores/` (each take, and the delivered loop), `tools/score_athena.py` (`uv run --with numpy --with pillow --with scipy`), the two Vids prompts and the three portrait prompts. Of the three v2 portrait images only the chosen one is kept, as `../../../originals/athena.jpg`; the two rejected takes were not carried over.
 
 </details>
